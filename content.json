@@ -1,1 +1,13 @@
-https://script.google.com/macros/s/AKfycbxGftpyc3swukg-gGIwLxMaKGr1NnlGLAOtaOFqn8vLpGuBs4aU37O557D1xijAiadO/exec
+{
+  "api": "https://script.google.com/macros/s/AKfycbxGftpyc3swukg-gGIwLxMaKGr1NnlGLAOtaOFqn8vLpGuBs4aU37O557D1xijAiadO/exec",
+  "updates": [
+    { "title": "स्वागत है", "text": "Emergency Sahayak ऐप चालू हो गया है।" }
+  ],
+  "schemes": [
+    {
+      "title": "myScheme पोर्टल",
+      "text": "सरकारी योजनाओं की जानकारी।",
+      "link": "https://www.myscheme.gov.in"
+    }
+  ]
+}
