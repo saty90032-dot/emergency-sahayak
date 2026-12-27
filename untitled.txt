@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency Sahayak</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles button{padding:20px 8px;border:1px solid #0001;border-radius:14px;font-weight:700;background:#fff;font-size:15px;box-shadow:0 1px 3px #0002}
+body{font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:#f6f7fc;color:#14141c;max-width:480px;margin:auto;padding-bottom:84px}
+header{background:linear-gradient(135deg,#d51218,#8e0508);color:#fff;text-align:center;padding:22px 12px 16px;border-radius:0 0 26px 26px;border-bottom:4px solid #ffc928}
+h1{font-size:32px;line-height:1.05}h1 span{color:#ffe527;display:block}
+header p{margin-top:8px;font-size:14px}header small{display:block;margin-top:4px;opacity:.85}
+section{display:none;padding:14px}section.on{display:block}
+.box{background:#fff;border:1px solid #e3dde8;border-radius:18px;overflow:hidden}
+h2{font-size:17px;color:#7c0a0e;background:#fdeaea;padding:11px 14px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr)}
+a{text-decoration:none;color:inherit}
+.nums a{text-align:center;padding:10px 2px;font-size:12px}.nums b{display:block;font-size:22px}.nums i{font-style:normal;font-size:28px}
+#sos{display:block;width:180px;height:180px;border-radius:50%;margin:26px auto 14px;border:7px solid #fff;background:#d9141a;color:#fff;font-size:46px;font-weight:800;box-shadow:0 0 0 14px #fbd5d7,0 10px 30px #d9141a66}
+#status{text-align:center;min-height:24px;font-weight:700;margin-top:18px}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;padding:13px;border-radius:14px;border:0;margin-top:10px;background:#10275e;color:#fff;font-weight:700;text-align:center}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.cards button{border:1px solid #0001;border-radius:14px;padding:14px 8px;font-weight:700;background:#ece6fd}
+input,select{font:inherit;width:100%;padding:12px;margin-top:8px;border:1px solid #ccc;border-radius:12px;background:#fff}
+.note{padding:14px;margin-top:10px;font-size:15px;line-height:1.6}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #ddd}
+nav button{border:0;background:none;padding:10px 0;font-size:13px;color:#44506e}nav button.on{color:#c20d12;font-weight:700;box-shadow:inset 0 -3px #c20d12}
+/* चैट स्टाइल */
+.chat-msg { background: #f0f4f8; padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 14px; }
+.chat-msg b { color: #10275e; display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div id="upd" hidden style="background:#fff3cd;padding:10px 14px;border-bottom:2px solid #ffc928"><b>🔄 नया वर्ज़न उपलब्ध है</b><div id="updNotes" style="font-size:14px;margin-top:4px"></div><button class="btn" style="margin-top:6px" onclick="doUpdate()">अपडेट करें</button></div>
+<div id="terms" hidden style="position:fixed;inset:0;z-index:99;background:#fff;overflow:auto;padding:16px;max-width:480px;margin:auto">
+ <h2 style="background:none;padding:0 0 8px;font-size:20px">गोपनीयता नीति व नियम-शर्तें</h2>
+ <div style="font-size:15px;line-height:1.6">
+ <p><b>यह ऐप किसका है?</b> Emergency Sahayak एक निजी ऐप है, जिसे सत्येंद्र विश्वकर्मा ने बनाया है। यह सरकारी ऐप नहीं है और किसी सरकारी विभाग से जुड़ा नहीं है।</p>
+ <p><b>सबसे पहले:</b> असली आपात स्थिति में पहले 112 पर कॉल करें। यह ऐप सिर्फ़ एक सहारा है, पुलिस, एम्बुलेंस या किसी आपात सेवा का विकल्प नहीं।</p>
+ <p><b>कौन सी जानकारी ली जाती है</b></p>
+ <ul style="padding-left:20px">
+  <li>ऐप कितनी बार खुला, यह गिनने के लिए एक बेनाम ID और आपका चुना हुआ राज्य।</li>
+  <li>SOS पेज पर, सिर्फ़ तब जब आपने अनुमति दी हो: आपकी लोकेशन, समय और राज्य। ताकि नेटवर्क चले जाने पर भी आख़िरी जगह पता रहे। यह अनुमति आप SOS पेज पर कभी भी बंद कर सकते हैं।</li>
+  <li>चैट में आप जो नाम (वैकल्पिक), संदेश या फ़ोटो भेजें। मंज़ूरी के बाद वह सबको दिखती है।</li>
+ </ul>
+ <p><b>सिर्फ़ आपके फ़ोन में रहती है:</b> भरोसेमंद व्यक्ति का नंबर, राज्य-ज़िला और आपकी सेटिंग।</p>
+ <p><b>जानकारी कहाँ रखी जाती है:</b> ऐप बनाने वाले के Google Sheets और Google Drive में। इसे ऐप बनाने वाला ही देख सकता है。</p>
+ <p><b>लोकेशन:</b> सिर्फ़ SMS बनाने के लिए, और अनुमति देने पर SOS पेज खुलने पर इस्तेमाल होती है। ऐप पीछे चलते हुए लोकेशन ट्रैक नहीं करता。</p>
+ <p><b>चैट के नियम:</b> फ़ोन नंबर, पता जैसी निजी जानकारी, दूसरों की फ़ोटो, झूठी खबर, गाली या भड़काऊ बात न भेजें। ऐप बनाने वाला किसी भी संदेश को रोक या हटा सकता है。</p>
+ <p><b>जानकारी की सटीकता:</b> हेल्पलाइन नंबर आधिकारिक स्रोतों से जाँचकर रखे गए हैं, फिर भी बदल सकते हैं। किसी जानकारी के हमेशा सही होने की गारंटी नहीं है। ज़रूरी हो तो आधिकारिक वेबसाइट से मिला लें।</p>
+ <p><b>ठगी से बचें:</b> कोई भी बैंक या कंपनी फ़ोन पर आपका OTP, PIN या पासवर्ड नहीं माँगती। कभी किसी को न बताएँ।</p>
+ <p><small>अंतिम बदलाव: 21 दिसंबर 2026। नियम बदलने पर ऐप दोबारा सहमति माँग सकता है।</small></p>
+ </div>
+ <a class="btn" href="tel:112" style="background:#d9141a">📞 आपात स्थिति? सीधे 112 पर कॉल करें</a>
+ <button class="btn" style="background:#1b7a3a" onclick="agree()">मैं सहमत हूँ</button>
+ <button class="btn" style="background:#666" onclick="decline()">सहमत नहीं हूँ (ऐप बंद करें)</button>
+</div>
+<header><h1>Emergency <span>Sahayak</span></h1><p>आपातकाल में सहायता, हर नागरिक के साथ 🇮🇳</p><small>निजी प्रोटोटाइप, सरकारी ऐप नहीं</small></header>
+
+<section id="home" class="on">
+ <div class="box"><h2 style="display:flex;justify-content:space-between;align-items:center">📞 Emergency Contacts <button onclick="go('helpline')" style="border:1px solid #10275e;border-radius:14px;background:#fff;color:#10275e;padding:3px 10px;font-size:13px">सभी देखें →</button></h2><div class="nums">
+  <a href="tel:112"><i>📞</i><b>112</b>Emergency</a>
+  <a href="tel:100"><i>👮</i><b>100</b>Police</a>
+  <a href="tel:108"><i>🚑</i><b>108</b>Ambulance</a>
+  <a href="tel:101"><i>🔥</i><b>101</b>Fire</a>
+ </div></div>
+ <button id="sos" onclick="go('help')">SOS</button>
+ <button class="btn" onclick="listen()">🎤 बोलें: मुझे मदद चाहिए</button>
+ <p id="status" role="status"></p>
+ <div class="cards">
+  <button onclick="go('schemes')">🏛️ सरकारी योजनाएं</button>
+  <button onclick="say('सुरक्षित जगह पर रहें और 112 पर कॉल करें। घायल को बेवजह न हिलाएं।')" style="background:#e2f8e4">🚗 दुर्घटना सहायता</button>
+  <button onclick="go('schemes')" style="background:#ffead6">🔔 नए अपडेट</button>
+  <button onclick="go('settings')" style="background:#dcf5fa">📍 राज्य और जिला</button>
+ </div>
+ <button class="btn" onclick="go('helpline')">📞 सभी हेल्पलाइन व शिकायत नंबर</button>
+</section>
+
+<section id="help">
+ <div class="box note"><b>SOS</b><br>पहले कॉल करें, फिर अपने भरोसेमंद व्यक्ति को लोकेशन वाला संदेश भेजें।</div>
+ <label class="box note" style="display:block;font-size:14px"><input type="checkbox" id="sosloc" onchange="setSos(this.checked)" style="width:auto;margin-right:8px">SOS दबाने पर मेरी लोकेशन, समय और राज्य सुरक्षा के लिए सेव हो। (यह अनुमति कभी भी बंद कर सकते हैं)</label>
+ <a class="btn" href="tel:112" style="background:#d9141a">📞 112 पर कॉल करें</a>
+ <button class="btn" onclick="sms()">💬 परिवार को SMS तैयार करें</button>
+ <p id="smsStatus" role="status" class="note"></p>
+ <a class="btn" id="smsLink" hidden>SMS खोलें</a>
+</section>
+
+<section id="schemes">
+ <div class="box note"><b>🔔 नए अपडेट</b><div id="updates">लोड हो रहा है...</div></div>
+ <div class="box note"><b>🏛️ सरकारी योजनाएं</b><div id="schemeList">लोड हो रहा है...</div></div>
+ <a class="btn" href="https://www.myscheme.gov.in" target="_blank" rel="noopener">myScheme खोलें</a>
+</section>
+
+<section id="helpline">
+ <button class="btn" style="background:#fff;color:#10275e;border:1px solid #10275e;margin:0 0 10px" onclick="helpBack()">← वापस</button>
+ <div id="helpTiles" class="tiles"></div>
+ <div id="helpList" hidden></div>
+ <div class="box note"><small>नंबर सरकारी स्रोतों से जाँचे गए हैं (दिसंबर 2026)। कुछ सेवाएँ राज्य के अनुसार अलग हो सकती हैं। बदलाव हो सकता है, इसलिए ज़रूरी हो तो आधिकारिक पोर्टल देखें。</small></div>
+</section>
+
+<section id="posts">
+ <div class="box note"><b>?? पब्लिक चैट: संदेश भेजें</b>
+  <input id="pname" placeholder="नाम (ज़रूरी नहीं)" maxlength="40">
+  <textarea id="ptext" placeholder="अपना संदेश या जानकारी लिखें" rows="3" style="width:100%;margin-top:8px;padding:12px;border:1px solid #ccc;border-radius:12px;font:inherit;"></textarea>
+  <p><small>मंज़ूरी के बाद यह सबको दिखेगा। निजी जानकारी न भेजें।</small></p>
+  <button class="btn" id="psend" onclick="sendPostText()">भेजें</button><p id="pstatus" role="status"></p>
+ </div>
+ <div id="feed"></div>
+</section>
+
+<section id="settings">
+ <div class="box note">
+  <label>भरोसेमंद व्यक्ति का मोबाइल नंबर<input id="phone" type="tel"></label>
+  <label>राज्य<input id="state"></label>
+  <label>जिला<input id="district"></label>
+  <button class="btn" onclick="save()">सेव करें</button><p id="saved" role="status"></p>
+  <p><small>ऐप कितनी बार खुला, यह गिनने के लिए एक बेनाम ID और राज्य भेजा जाता है। नाम या नंबर नहीं। लोकेशन सिर्फ़ SOS पेज पर आपकी अनुमति से。</small></p>
+ </div>
+ <div class="box note" id="about"><b>ऐप के बारे में</b><br>Emergency Sahayak<br>संस्करण: <span id="ver">-</span><br>बनाने वाले: सत्येंद्र विश्वकर्मा<br>यह एक निजी ऐप है, सरकारी ऐप नहीं।
+  <button class="btn" onclick="showTerms()">गोपनीयता नीति व नियम-शर्तें</button></div>
+</section>
+
+<nav>
+ <button data-p="home" class="on">🏠<br>Home</button><button data-p="help">🛡️<br>SOS</button>
+ <button data-p="schemes">▦<br>Schemes</button><button data-p="posts">💬<br>Chat</button><button data-p="settings">⚙️<br>Settings</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(p){
+ if(p==='schemes')loadContent();
+ if(p==='posts')loadPosts();
+ if(p==='helpline')showTiles();
+ if(p==='help')sosSave();
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===p));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+function say(t){
+ $('status').textContent=t;
+ if(window.Android){Android.speak(t);return;}
+ if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(t:1,"x":-1,"y":0,"z":0}]}],
+ "body":[
+ {"id":"torso-base","part":"torso","label":"Torso base","material":"flesh","density":1,"x":0,"y":-1,"z":0,"hx":2,"hy":3.5,"hz":1.4,
+  "joint":{"parent":"neck-peg","body":"neck-peg","type":"rigid","pivot":{}},
+  "childOrientation":[
+  {"dir":"left","axis":[-1,0,0],"up":[0,1,0],"right":[0,0,1]},
+  {"dir":"right","axis":[1,0,0],"up":[0,1,0],"right":[0,0,-1]}
+  ]},
+ {"id":"chest-left","part":"chest","label":"Left Pectoral","material":"flesh","density":1,"x":-0.75,"y":0.4,"z":1.45,"hx":0.7,"hy":0.65,"hz":0.15,
+  "joint":{"parent":"torso-base","type":"rigid"}},
+ {"id":"chest-right","part":"chest","label":"Right Pectoral","material":"flesh","density":1,"x":0.75,"y":0.4,"z":1.45,"hx":0.7,"hy":0.65,"hz":0.15,
+  "joint":{"parent":"torso-base","type":"rigid"}},
+ {"id":"abdomen","part":"abdomen","label":"Abdomen/Core","material":"flesh","density":1,"x":0,"y":-0.8,"z":1.38,"hx":1.2,"hy":1.1,"hz":0.22,
+  "joint":{"parent":"torso-base","type":"rigid"}},
+ {"id":"pelvis-base","part":"pelvis","label":"Pelvis base","material":"flesh","density":1,"x":0,"y":-3.5,"z":0,"hx":2,"hy":1.1,"hz":1.4,
+  "joint":{"parent":"torso-base","axis":[0,0,1],"minAngle":-30,"maxAngle":30}},
+ {"id":"hip-left","parent":"pelvis-base","joint":{"type":"hinge","axis":[1,0,0],"pivot":[-0.95,0,0]},"body":
+   {"id":"thigh-l","part":"leg","label":"Left Thigh","material":"flesh","density":1,"x":0,"y":-2.2,"z":0,"hx":0.7,"hy":2.1,"hz":0.8,
+    "childOrientation":[{"dir":"right","axis":[-1,0,0]},{"dir":"up","axis":[0,1,0]}],
+    "child":{"id":"shin-l","part":"leg","label":"Left Shin","material":"flesh","density":1,"x":0,"y":-4.9,"z":-0.2,"hx":0.6,"hy":2.2,"hz":0.75}}},
+ {"id":"hip-right","parent":"pelvis-base","joint":{"type":"hinge","axis":[1,0,0],"pivot":[0.95,0,0]},"body":
+   {"id":"thigh-r","part":"leg","label":"Right Thigh","material":"flesh","density":1,"x":0,"y":-2.2,"z":0,"hx":0.7,"hy":2.1,"hz":0.8,
+    "childOrientation":[{"dir":"right","axis":[1,0,0]}],
+    "child":{"id":"shin-r","part":"leg","label":"Right Shin","material":"flesh","density":1,"x":0,"y":-4.9,"z":-0.2,"hx":0.6,"hy":2.2,"hz":0.75}}},
+ {"id":"neck-peg","body":"neck","label":"Neck Peg","material":"cartilage","density":1,"x":0,"y":2.1,"z":0,"hx":0.6,"hy":1.1,"hz":0.6,
+  "joint":{"parent":"torso-base","type":"slider","axis":[0,1,0],"minLimit":-0.2,"maxLimit":0.4},"childOrientation":[]},
+ {"id":"head-base","body":"head","label":"Cranium","material":"bone","density":1.2,"x":0,"y":3.4,"z":0.1,"hx":1.5,"hy":1.6,"hz":1.7,
+  "joint":{"parent":"neck-peg","type":"ball"}},
+ {"id":"shoulder-left","parent":"torso-base","joint":{"type":"ball","pivot":[-2.8,2.8,0]},"body":
+   {"id":"arm-l","part":"arm","label":"Left Arm","material":"flesh","density":1,"x":-1.6,"y":0,"z":0,"hx":1.6,"hy":0.65,"hz":0.65}},
+ {"id":"shoulder-right","parent":"torso-base","joint":{"type":"ball","pivot":[2.8,2.8,0]},"body":
+   {"id":"arm-r","part":"arm","label":"Right Arm","material":"flesh","density":1,"x":1.6,"y":0,"z":0,"hx":1.6,"hy":0.65,"hz":0.65}},
+ {"id":"spine-upper","part":"spine","label":"Upper Thoracic","material":"bone","density":1,"x":0,"y":1.3,"z":-0.6,"hx":0.35,"hy":1.2,"hz":0.35,
+  "joint":{"parent":"torso-base","type":"ball"}},
+ {"id":"shoulder-blade-l","part":"spine","label":"Left Scapula","material":"bone","density":1,"x":-1.5,"y":1,"z":-0.65,"hx":0.6,"hy":1,"hz":0.2,
+  "joint":{"parent":"spine-upper","type":"ball"}},
+ {"id":"shoulder-blade-r","part":"spine","label":"Right Scapula","material":"bone","density":1,"x":1.5,"y":1,"z":-0.65,"hx":0.6,"hy":1,"hz":0.2,
+  "joint":{"parent":"spine-upper","type":"ball"}},
+ {"id":"rib-L4","part":"rib","label":"Left False Rib","material":"bone","density":1,"x":-1.35,"y":-1.2,"z":0.55,"hx":0.7,"hy":0.15,"hz":0.8,
+  "joint":{"parent":"abdomen","type":"ball"}},
+ {"id":"rib-L3","part":"rib","label":"Left False Rib","material":"bone","density":1,"x":-1.35,"y":-1.05,"z":0.7,"hx":0.7,"hy":0.15,"hz":0.8,
+  "joint":{"parent":"abdomen","type":"ball"}},
+ {"id":"rib-L2","part":"rib","label":"Left True Rib","material":"bone","density":1,"x":-1.35,"y":-0.75,"z":0.9,"hx":0.7,"hy":0.15,"hz":0.8,
+  "joint":{"parent":"abdomen","type":"ball"}},
+ {"id":"rib-L1","part":"rib","label":"Left True Rib","material":"bone","density":1,"x":-1.3f60f60; }
+  .key-row { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #333; }
+  .key-row strong { white-space: nowrap; color: #c20d12; width: 85px; }
+
+  /* Admin Add Number Drawer */
+  .admin-drawer { background: #fee2e2; border: 1px solid #fca5a5; padding: 14px; border-radius: 14px; margin-bottom: 12px; }
+  .admin-drawer h3 { font-size: 15px; color: #991b1b; margin-bottom: 8px; }
+
+  /* New Post Stream */
+  .post-card { background: #fff; border: 1px solid #e0e7ff; border-radius: 12px; padding: 12px; margin-top: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .post-author { font-weight: 700; color: #10275e; font-size: 13px; }
+  .post-time { font-size: 11px; color: #6b7280; display: block; margin-bottom: 4px; }
+  .post-text { font-size: 14px; color: #1f2937; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+</style>
+</head>
+<body>
+<div id="upd" hidden style="background:#fff3cd;padding:10px 14px;border-bottom:2px solid #ffc928"><b>🔄 नया वर्ज़न उपलब्ध है</b><div id="updNotes" style="font-size:14px;margin-top:4px"></div><button class="btn" style="margin-top:6px" onclick="doUpdate()">अपडेट करें</button></div>
+<div id="terms" hidden style="position:fixed;inset:0;z-index:99;background:#fff;overflow:auto;padding:16px;max-width:480px;margin:auto">
+ <h2 style="background:none;padding:0 0 8px;font-size:20px">गोपनीयता नीति व नियम-शर्तें</h2>
+ <div style="font-size:15px;line-height:1.6">
+ <p><b>यह ऐप किसका है?</b> Emergency Sahayak एक निजी ऐप है, जिसे सत्येंद्र विश्वकर्मा ने बनाया है। यह सरकारी ऐप नहीं है और किसी सरकारी विभाग से जुड़ा नहीं है。</p>
+ <p><b>सबसे पहले:</b> असली आपात स्थिति में पहले 112 पर कॉल करें। यह ऐप सिर्फ़ एक सहारा है, पुलिस, एम्बुलेंस या किसी आपात सेवा का विकल्प नहीं。</p>
+ <p><b>कौन सी जानकारी ली जाती है</b></p>
+ <ul style="padding-left:20px">
+  <li>ऐप कितनी बार खुला, यह गिनने के लिए एक बेनाम ID और आपका चुना हुआ राज्य।</li>
+  <li>SOS पेज पर, सिर्फ़ तब जब आपने अनुमति दी हो: आपकी लोकेशन, समय और राज्य। ताकि नेटवर्क चले जाने पर भी आख़िरी जगह पता रहे। यह अनुमति आप SOS पेज पर कभी भी बंद कर सकते हैं।</li>
+  <li>चैट में आप जो नाम (वैकल्पिक), संदेश या फ़ोटो भेजें। मंज़ूरी के बाद वह सबको दिखती है।</li>
+ </ul>
+ <p><b>सिर्फ़ आपके फ़ोन में रहती है:</b> भरोसेमंद व्यक्ति का नंबर, राज्य-ज़िला और आपकी सेटिंग。</p>
+ <p><b>जानकारी कहाँ रखी जाती है:</b> ऐप बनाने वाले के Google Sheets और Google Drive में। इसे ऐप बनाने वाला ही देख सकता है。</p>
+ <p><b>लोकेशन:</b> सिर्फ़ SMS बनाने के लिए, और अनुमति देने पर SOS पेज खुलने पर इस्तेमाल होती है। ऐप पीछे चलते हुए लोकेशन ट्रैक नहीं करता。</p>
+ <p><b>चैट के नियम:</b> फ़ोन नंबर, पता जैसी निजी जानकारी, दूसरों की फ़ोटो, झूठी खबर, गाली या भड़काऊ बात न भेजें। ऐप बनाने वाला किसी भी संदेश को रोक या हटा सकता है。</p>
+ <p><b>जानकारी की सटीकता:</b> हेल्पलाइन नंबर आधिकारिक स्रोतों से जाँचकर रखे गए हैं, फिर भी बदल सकते हैं। किसी जानकारी के हमेशा सही होने की गारंटी नहीं है। ज़रूरी हो तो आधिकारिक वेबसाइट से मिला लें。</p>
+ <p><b>ठगी से बचें:</b> कोई भी बैंक या कंपनी फ़ोन पर आपका OTP, PIN या पासवर्ड नहीं माँगती। कभी किसी को न बताएँ。</p>
+ <p><small>अंतिम बदलाव: 21 दिसंबर 2026। नियम बदलने पर ऐप दोबारा सहमति माँग सकता है。</small></p>
+ </div>
+ <a class="btn" href="tel:112" style="background:#d9141a">📞 आपात स्थिति? सीधे 112 पर कॉल करें</a>
+ <button class="btn" style="background:#1b7a3a" onclick="agree()">मैं सहमत हूँ</button>
+ <button class="btn" style="background:#666" onclick="decline()">सहमत नहीं हूँ (ऐप बंद करें)</button>
+</div>
+<header><h1>Emergency <span>Sahayak</span></h1><p>आपातकाल में सहायता, हर नागरिक के साथ 🇮🇳</p><small>निजी प्रोटोटाइप, सरकारी ऐप नहीं</small></header>
+
+<section id="home" class="on">
+ <div class="box"><h2 style="display:flex;justify-content:space-between;align-items:center">📞 Emergency Contacts <button onclick="go('helpline')" style="border:1px solid #10275e;border-radius:14px;background:#fff;color:#10275e;padding:3px 10px;font-size:13px">सभी देखें →</button></h2><div class="nums">
+  <a href="tel:112"><i>📞</i><b>112</b>Emergency</a>
+  <a href="tel:100"><i>👮</i><b>100</b>Police</a>
+  <a href="tel:108"><i>🚑</i><b>108</b>Ambulance</a>
+  <a href="tel:101"><i>🔥</i><b>101</b>Fire</a>
+ </div></div>
+ <button id="sos" onclick="go('help')">SOS</button>
+ <button class="btn" onclick="listen()">🎤 बोलें: मुझे मदद चाहिए</button>
+ <p id="status" role="status"></p>
+ <div class="cards">
+  <button onclick="go('schemes')">🏛️ सरकारी योजनाएं</button>
+  <button onclick="say('सुरक्षित जगह पर रहें और 112 पर कॉल करें। घायल को बेवजह न हिलाएं।')" style="background:#e2f8e4">🚗 दुर्घटना सहायता</button>
+  <button onclick="go('schemes')" style="background:#ffead6">🔔 नए अपडेट</button>
+  <button onclick="go('settings')" style="background:#dcf5fa">📍 राज्य और जिला</button>
+ </div>
+ <button class="btn" onclick="go('helpline')">📞 सभी हेल्पलाइन व शिकायत नंबर</button>
+</section>
+
+<section id="help">
+ <div class="box note"><b>SOS</b><br>पहले कॉल करें, फिर अपने भरोसेमंद व्यक्ति को लोकेशन वाला संदेश भेजें।</div>
+ <label class="box note" style="display:block;font-size:14px"><input type="checkbox" id="sosloc" onchange="setSos(this.checked)" style="width:auto;margin-right:8px">SOS दबाने पर मेरी लोकेशन, समय और राज्य सुरक्षा के लिए सेव हो। (यह अनुमति कभी भी बंद कर सकते हैं)</label>
+ <a class="btn" href="tel:112" style="background:#d9141a">📞 112 पर कॉल करें</a>
+ <button class="btn" onclick="sms()">💬 परिवार को SMS तैयार करें</button>
+ <p id="smsStatus" role="status" class="note"></p>
+ <a class="btn" id="smsLink" hidden>SMS खोलें</a>
+</section>
+
+<section id="schemes">
+ <div class="box note"><b>🔔 नए अपडेट</b><div id="updates">लोड हो रहा है...</div></div>
+ <div class="box note"><b>🏛️ सरकारी योजनाएं</b><div id="schemeList">लोड हो रहा है...</div></div>
+ <a class="btn" href="https://www.myscheme.gov.in" target="_blank" rel="noopener">myScheme खोलें</a>
+</section>
+
+<section id="helpline">
+ <button class="btn" style="background:#fff;color:#10275e;border:1px solid #10275e;margin:0 0 10px" onclick="helpBack()">← वापस</button>
+ <div class="admin-badge" id="adminNotice" onclick="toggleAdminPanel()">
+  <span class="lock-icon">🔒</span>
+  <span id="isAdminText">मैं एडमिन हूँ (टैप करें)</span>
+ </div>
+ <div id="adminPanel" hidden>
+  <div class="admin-drawer">
+   <h3>➕ एडमिन: नया कस्टमर केयर नंबर जोड़ें</h3>
+   <input type="text" id="acName" placeholder="कंपनी/सेवा का नाम (उदा: Jio, SBI)">
+   <input type="text" id="acPhone" placeholder="टोल-फ्री नंबर (उदा: 1800-889-9999)">
+   <input type="text" id="acCat" placeholder="कस्टमर केयर का प्रकार (उदा: Telecom, Bank)">
+   <button class="btn" style="background:#dc2626;" onclick="saveCustomCare()">नंबर जोड़ें और सेव करें</button>
+  </div>
+ </div>
+ <div id="helpTiles" class="tiles"></div>
+ <div id="helpList" hidden></div>
+ <div class="box note"><small>नंबर सरकारी स्रोतों और आधिकारिक कंपनियों से जाँचे गए हैं। बदलाव हो सकता है, इसलिए ज़रूरी हो तो आधिकारिक पोर्टल देखें।</small></div>
+</section>
+
+<section id="posts">
+ <div class="box note"><b>💬 पब्लिक चैट: संदेश भेजें</b>
+  <input id="pname" placeholder="नाम (ज़रूरी नहीं)" maxlength="40">
+  <textarea id="ptext" placeholder="अपना संदेश या जानकारी लिखें" rows="3" style="width:100%;margin-top:8px;padding:12px;border:1px solid #ccc;border-radius:12px;font:inherit;"></textarea>
+  <p><small>मंज़ूरी के बाद यह सबको दिखेगा। निजी जानकारी न भेजें।</small></p>
+  <button class="btn" id="psend" onclick="sendPostText()">भेजें</button><p id="pstatus" role="status"></p>
+ </div>
+ <div id="feed"></div>
+</section>
+
+<section id="settings">
+ <div class="box note">
+  <label>भरोसेमंद व्यक्ति का मोबाइल नंबर<input id="phone" type="tel"></label>
+  <label>राज्य<input id="state"></label>
+  <label>जिला<input id="district"></label>
+  <button class="btn" onclick="save()">सेव करें</button><p id="saved" role="status"></p>
+  <p><small>ऐप कितनी बार खुला, यह गिनने के लिए एक बेनाम ID और राज्य भेजा जाता है। नाम या नंबर नहीं। लोकेशन सिर्फ़ SOS पेज पर आपकी अनुमति से。</small></p>
+ </div>
+ <div class="box note" id="about"><b>ऐप के बारे में</b><br>Emergency Sahayak<br>संस्करण: <span id="ver">-</span><br>बनाने वाले: सत्येंद्र विश्वकर्मा<br>यह एक निजी ऐप है, सरकारी ऐप नहीं।
+  <button class="btn" onclick="showTerms()">गोपनीयता नीति व नियम-शर्तें</button></div>
+</section>
+
+<nav>
+ <button data-p="home" class="on">🏠<br>Home</button><button data-p="help">🛡️<br>SOS</button>
+ <button data-p="schemes">▦<br>Schemes</button><button data-p="posts">💬<br>Chat</button><button data-p="settings">⚙️<br>Settings</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(p){
+ if(p==='schemes')loadContent();
+ if(p==='posts')loadPosts();
+ if(p==='helpline')showTiles();
+ if(p==='help')sosSave();
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===p));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+function say(t){
+ $('status').textContent=t;
+ if(window.Android){Android.speak(t);return;}
+ if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u);}
+}
+function heard(t){
+ if(/मदद|बचाओ|help/i.test(t))go('help');else $('status').textContent='सुना: '+t;
+}
+function listen(){
+ if(window.Android){Android.listen();return;}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){say('इस ब्राउज़र में आवाज़ पहचान उपलब्ध नहीं है। SOS बटन दबाएं।');return;}
+ const r=new R();r.lang='hi-IN';
+ r.onresult=e=>heard(e.results[0][0].transcript);
+ r.onerror=()=>say('आवाज़ नहीं सुन पाए। SOS बटन दबाएं।');
+ $('status').textContent='सुन रहा हूँ...';r.start();
+}
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return this[k]||''}},
+ set(k,v){this[k]=v;try{localStorage.setItem(k,v)}catch(e){}}};
+['phone','state','district'].forEach(k=>$(k).value=store.get(k));
+function save(){['phone','state','district'].forEach(k=>store.set(k,$(k).value.trim()));$('saved').textContent='सेव हो गया ✓';}
+function sms(){
+ const n=store.get('phone');
+ if(!n){go('settings');$('saved').textContent='पहले मोबाइल नंबर सेव करें।';return;}
+ $('smsStatus').textContent='लोकेशन ले रहे हैं...';
+ const ready=loc=>{
+  $('smsLink').href='sms:'+n+'?body='+encodeURIComponent('मुझे मदद चाहिए। '+loc);
+  $('smsLink').hidden=false;
+  $('smsStatus').textContent=loc?'संदेश तैयार है। नीचे बटन दबाकर भेजें।':'लोकेशन नहीं मिली। संदेश बिना लोकेशन के तैयार है।';
+ };
+ if(!navigator.geolocation)return ready('');
+ navigator.geolocation.getCurrentPosition(
+  p=>ready('https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude),
+  ()=>ready(''),{timeout:8000});
+}
+const CONTENT='https://raw.githubusercontent.com/saty90032-dot/emergency-sahayak/main/content.json';
+function show(data){
+ [['updates',data.updates],['schemeList',data.schemes]].forEach(([id,list])=>{
+  const box=$(id);box.textContent='';
+  (list||[]).forEach(x=>{
+   const d=document.createElement('p'),t=document.createElement('b');
+   t.textContent=x.title||'';d.append(t,document.createElement('br'),x.text||'');
+   if(/^https:\/\//.test(x.link||'')){
+    const a=document.createElement('a');a.href=x.link;a.textContent=' और पढ़ें ›';a.style.color='#c20d12';d.append(a);
+   }
+   box.append(d);
+  });
+  if(!box.childNodes.length)box.textContent='अभी कोई जानकारी नहीं है।';
+ });
+}
+function loadContent(){
+ return fetch(CONTENT+'?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text();})
+ .then(t=>{show(JSON.parse(t));store.set('content',t);})
+ .catch(()=>{try{show(JSON.parse(store.get('content')||'{}'));}catch(e){show({});}});
+}
+const api=()=>{let u='';try{u=JSON.parse(store.get('content')).api||'';}catch(e){}
+ return /^https:\/\/script\.google\.com\//.test(u)?u:'';};
+const send=d=>fetch(api(),{method:'POST',body:JSON.stringify(d)}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;});
+function loadPosts(){
+ const box=$('feed');
+ loadContent().then(()=>{
+  if(!api()){box.textContent='यह हिस्सा अभी चालू नहीं हुआ है।';return;}
+  box.textContent='लोड हो रहा है...';
+  return fetch(api()).then(r=>r.json()).then(list=>{
+   box.textContent=list.length?'':'अभी कोई पोस्ट नहीं है।';
+   list.forEach(x=>{
+    const d=document.createElement('div'),n=document.createElement('b'),t=document.createElement('p');
+    d.className='box note post-card';
+    n.textContent=x.name||'नागरिक';
+    t.className='post-text';
+    t.textContent=x.text;
+    d.append(n,t);
+    box.append(d);
+   });
+  });
+ }).catch(()=>box.textContent='पोस्ट लोड नहीं हो पाईं। इंटरनेट जांचें।');
+}
+function sendPostText(){
+ const out=$('pstatus'),text=$('ptext').value.trim();
+ if(!api()){out.textContent='यह हिस्सा अभी चालू नहीं हुआ है।';return;}
+ if(!text){out.textContent='पहले संदेश लिखें।';return;}
+ $('psend').disabled=true;out.textContent='भेज रहे हैं...';
+ send({type:'post',name:$('pname').value.trim(),text:text})
+ .then(()=>{out.textContent='भेज दिया ✓';$('ptext').value='';})
+ .catch(()=>out.textContent='नहीं भेज पाए। दोबारा कोशिश करें।')
+ .finally(()=>$('psend').disabled=false);
+}
+loadContent().then(()=>{
+ if(!api())return;
+ let id=store.get('device');
+ if(!id){id=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('device',id);}
+ send({type:'open',device:id,state:store.get('state')}).catch(()=>{});
+});
+const HELPURL='https://raw.githubusercontent.com/saty90032-dot/emergency-sahayak/main/helplines.json';
+const CATS=[
+ {id:'emerg',t:'🚨 आपातकाल',i:[
+  {n:'112',d:'सभी आपातकाल के लिए एक नंबर'},{n:'100',d:'पुलिस'},{n:'101',d:'फ़ायर (दमकल)'},
+  {n:'108',d:'एम्बुलेंस'},{n:'102',d:'एम्बुलेंस (कुछ राज्यों में)'}]},
+ {id:'women',t:'👩‍👧 महिला और बच्चे',i:[
+  {n:'181',d:'महिला हेल्पलाइन'},{n:'1091',d:'संकट में महिला'},
+  {n:'14490',d:'राष्ट्रीय महिला आयोग, 24×7 हेल्पलाइन'},{n:'1098',d:'चाइल्डलाइन (बच्चों के लिए)'}]},
+ {id:'health',t:'🩺 स्वास्थ्य',i:[
+  {n:'14416',d:'Tele-MANAS मानसिक स्वास्थ्य, 24×7',alt:'1800-891-4416'},
+  {n:'14567',d:'बुज़ुर्गों के लिए Elderline'}]},
+ {id:'road',t:'🛣️ सड़क और यात्रा',i:[
+  {n:'1033',d:'राष्ट्रीय राजमार्ग हेल्पलाइन'},{n:'1363',d:'पर्यटक हेल्पलाइन'}]},
+ {id:'complaint',t:'📝 शिकायत',i:[
+  {n:'1930',d:'साइबर ठगी की शिकायत'},
+  {n:'1915',d:'राष्ट्रीय उपभोक्ता हेल्पलाइन (सुबह 8 से रात 8, राष्ट्रीय छुट्टी छोड़कर)',alt:'1800-11-4000'},
+  {l:'https://cybercrime.gov.in',d:'साइबर अपराध की ऑनलाइन शिकायत'},
+  {l:'https://consumerhelpline.gov.in',d:'उपभोक्ता शिकायत पोर्टल'},
+  {l:'https://pgportal.gov.in',d:'CPGRAMS: सरकारी विभागों की शिकायत'}]},
+ {id:'care',t:'🏢 कस्टमर केयर'},
+ {id:'state',t:'🗺️ राज्य के नंबर'}
+];
+function mk(tag,css,text){const e=document.createElement(tag);if(css)e.style.cssText=css;if(text!=null)e.textContent=text;return e;}
+function callRow(x){
+ const w=document.createElement('div');
+ const a=mk('a','display:block;padding:12px 14px;border-top:1px solid #eee');
+ a.href=x.n?'tel:'+String(x.n).replace(/[^0-9+]/g,''):x.l;
+ const b=mk('b','font-size:20px;color:#c20d12',x.n?'📞 '+x.n:'🌐 '+x.l.replace('https://',''));
+ a.append(b,mk('div','',(x.name?x.name+': ':'')+(x.d||'')));w.append(a);
+ if(x.alt){const e=mk('a','display:block;padding:0 14px 12px;color:#c20d12','या '+x.alt);e.href='tel:'+x.alt.replace(/[^0-9+]/g,'');w.append(e);}
+ if(x.n&&x.l){const e=mk('a','display:block;padding:0 14px 12px;color:#c20d12','🌐 '+x.l.replace('https://',''));e.href=x.l;w.append(e);}
+ return w;
+}
+function listBox(title,items){
+ const box=mk('div','margin-bottom:12px');box.className='box';
+ box.append(mk('h2','',title));items.forEach(x=>box.append(callRow(x)));return box;
+}
+function showTiles(){$('helpList').hidden=true;$('helpTiles').hidden=false;}
+function helpBack(){if(!$('helpList').hidden)showTiles();else go('home');}
+function loadHelp(){
+ return fetch(HELPURL+'?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text();})
+ .then(t=>{const d=JSON.parse(t);store.set('helpdata',t);return d;})
+ .catch(()=>{try{return JSON.parse(store.get('helpdata')||'{}');}catch(e){return {};}});
+}
+function soon(box,msg){const n=mk('div','padding:14px');n.className='box note';n.textContent=msg;box.append(n);}
+function showCat(id){
+ const c=CATS.find(x=>x.id===id),out=$('helpList');
+ $('helpTiles').hidden=true;out.hidden=false;out.textContent='';
+ if(c.i){out.append(listBox(c.t,c.i));return;}
+ out.append(mk('h2','background:none;padding:0 0 8px',c.t));out.append(mk('p','','लोड हो रहा है...'));
+ loadHelp().then(d=>{
+  out.textContent='';out.append(mk('h2','background:none;padding:0 0 8px',c.t));
+  if(id==='care'){
+   const w=mk('div','background:#fff3cd;padding:12px;border-radius:12px;margin-bottom:12px','⚠️ कोई भी असली बैंक या कंपनी फ़ोन पर आपका OTP, PIN या पासवर्ड नहीं माँगती। कभी न बताएँ। नंबर हमेशा कंपनी की आधिकारिक वेबसाइट या ऐप से ही लें।');
+   out.append(w);
+   const g={};(d.care||[]).forEach(x=>(g[x.cat]=g[x.cat]||[]).push(x));
+   // कस्टमर केयर से जुड़े अतिरिक्त नंबर जोड़ें
+   if(store.get('customCare')){
+    JSON.parse(store.get('customCare')).forEach(x=>(g[x.cat]=g[x.cat]||[]).push(x));
+   }
+   const cats=Object.keys(g);
+   if(!cats.length)soon(out,'जाँचे हुए कस्टमर केयर नंबर जल्द जोड़े जाएँगे।');
+   cats.forEach(k=>out.append(listBox(k,g[k])));
+  }else if(id==='state'){
+   const states=['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Delhi'];
+   const sel=document.createElement('select'),res=mk('div','margin-top:12px');
+   sel.append(new Option('राज्य चुनें',''));states.forEach(n=>sel.append(new Option(n,n)));
+   sel.value=store.get('hstate')||'';
+   const draw=()=>{res.textContent='';store.set('hstate',sel.value);
+    if(sel.value)res.append(listBox(sel.value+' के नंबर',[{n:'112',d:'आपातकालीन सहायता'},{l:'https://www.india.gov.in',d:sel.value+' आधिकारिक पोर्टल (विवरण के लिए)'}]));};
+   sel.onchange=draw;out.append(sel,res);draw();
+  }else{
+   const st=d.states||{},names=Object.keys(st);
+   if(!names.length){soon(out,'राज्यों के जाँचे हुए नंबर जल्द जोड़े जाएँगे।');return;}
+   const sel=document.createElement('select'),res=mk('div','margin-top:12px');
+   sel.append(new Option('राज्य चुनें',''));names.forEach(n=>sel.append(new Option(n,n)));
+   sel.value=names.includes(store.get('hstate'))?store.get('hstate'):'';
+   const draw=()=>{res.textContent='';store.set('hstate',sel.value);
+    if(sel.value)res.append(listBox(sel.value+' के नंबर',st[sel.value]||[]));};
+   sel.onchange=draw;out.append(sel,res);draw();
+  }
+ });
+}
+(function(){
+ const root=$('helpTiles');
+ CATS.forEach((c,k)=>{const b=mk('button','',c.t);if(k===CATS.length-1&&k%2===0)b.style.gridColumn='span 2';b.onclick=()=>showCat(c.id);root.append(b);});
+})();
+
+// एडमिन टॉगल
+const IS_ADMIN=true; // एडमिन एक्टिवेट करने के लिए
+function toggleAdminPanel(){
+ const p=$('adminPanel');
+ p.hidden=!p.hidden;
+}
+function saveCustomCare(){
+ const name=$('acName').value.trim(), phone=$('acPhone').value.trim(), cat=$('acCat').value.trim();
+ if(!name||!phone){alert('कृपया नाम और टोल-फ्री नंबर भरें।');return;}
+ const list=JSON.parse(store.get('customCare')||'[]');
+ list.push({name:name,n:phone,cat:cat||'कस्टमर केयर'});
+ store.set('customCare',JSON.stringify(list));
+ $('acName').value='';$('acPhone').value='';$('acCat').value='';
+ alert('नंबर सफलतापूर्वक जोड़ दिया गया है!');
+ showCat('care');
+}
+
+// terms, about, update, SOS location
+const TERMS_V='2026-12-21';
+function showTerms(){$('terms').hidden=false;}
+function agree(){store.set('terms',TERMS_V);$('terms').hidden=true;}
+function decline(){if(window.Android&&Android.quit)Android.quit();else $('terms').hidden=true;}
+if(store.get('terms')!==TERMS_V)showTerms();
+if(window.Android&&Android.versionName)$('ver').textContent=Android.versionName();
+let pendingUpdate='';
+function checkUpdate(){
+ try{
+  const u=JSON.parse(store.get('content')||'{}').update;
+  if(u&&window.Android&&Android.versionCode&&Number(u.code)>Android.versionCode()){
+   pendingUpdate=u.url||'';$('updNotes').textContent=u.notes||'';$('upd').hidden=false;
+  }
+ }catch(e){}
+}
+function doUpdate(){if(pendingUpdate&&window.Android&&Android.update)Android.update(pendingUpdate);}
+loadContent().then(checkUpdate);
+$('sosloc').checked=store.get('sosloc')==='1';
+function setSos(on){store.set('sosloc',on?'1':'0');if(on)sosSave();}
+let lastSos=0;
+function sosSave(){
+ if(store.get('sosloc')!=='1'||!api()||!navigator.geolocation||Date.now()-lastSos<60000)return;
+ lastSos=Date.now();
+ let id=store.get('device');
+ navigator.geolocation.getCurrentPosition(
+  p=>send({type:'sos',device:id,state:store.get('state'),lat:p.coords.latitude,lng:p.coords.longitude}).catch(()=>{}),
+  ()=>{},{timeout:10000});
+}
+</script>
+</body>
+</html>
