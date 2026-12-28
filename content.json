@@ -1,5 +1,6 @@
 {
   "api": "https://script.google.com/macros/s/AKfycbxGftpyc3swukg-gGIwLxMaKGr1NnlGLAOtaOFqn8vLpGuBs4aU37O557D1xijAiadO/exec",
+  "update": { "code": 6, "url": "https://github.com/saty90032-dot/emergency-sahayak/releases/latest/download/app-debug.apk", "notes": "लोकेशन सुधार" },
   "updates": [
     { "title": "स्वागत है", "text": "Emergency Sahayak ऐप चालू हो गया है।" }
   ],
