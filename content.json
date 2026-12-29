@@ -1,5 +1,17 @@
 {
   "api": "https://script.google.com/macros/s/AKfycbxGftpyc3swukg-gGIwLxMaKGr1NnlGLAOtaOFqn8vLpGuBs4aU37O557D1xijAiadO/exec",
+  "govsites": [
+  { "title": "myScheme", "text": "सरकारी योजनाएं खोजें", "link": "https://www.myscheme.gov.in" },
+  { "title": "UMANG", "text": "एक ही जगह कई सरकारी सेवाएं", "link": "https://web.umang.gov.in" },
+  { "title": "DigiLocker", "text": "डिजिटल दस्तावेज़ रखें", "link": "https://www.digilocker.gov.in" },
+  { "title": "पासपोर्ट सेवा", "text": "पासपोर्ट आवेदन", "link": "https://www.passportindia.gov.in" },
+  { "title": "इनकम टैक्स (ई-फाइलिंग)", "text": "आयकर रिटर्न और सेवाएं", "link": "https://www.incometax.gov.in" },
+  { "title": "आधार (UIDAI)", "text": "आधार सेवाएं", "link": "https://uidai.gov.in" },
+  { "title": "ई-श्रम", "text": "असंगठित मज़दूरों का पंजीकरण", "link": "https://eshram.gov.in" },
+  { "title": "राष्ट्रीय साइबर क्राइम पोर्टल", "text": "ऑनलाइन ठगी की शिकायत", "link": "https://cybercrime.gov.in" },
+  { "title": "राष्ट्रीय उपभोक्ता हेल्पलाइन", "text": "उपभोक्ता शिकायत", "link": "https://consumerhelpline.gov.in" },
+  { "title": "CPGRAMS (जन शिकायत)", "text": "सरकारी विभागों के बारे में शिकायत", "link": "https://pgportal.gov.in" }
+],
   "update": { "code": 6, "url": "https://github.com/saty90032-dot/emergency-sahayak/releases/latest/download/app-debug.apk", "notes": "लोकेशन सुधार" },
   "updates": [
     { "title": "स्वागत है", "text": "Emergency Sahayak ऐप चालू हो गया है।" }
