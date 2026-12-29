@@ -13,10 +13,12 @@
     { "title": "CPGRAMS (जन शिकायत)", "text": "सरकारी विभागों के बारे में शिकायत", "link": "https://pgportal.gov.in" }
   ],
   "update": {
-    "code": 10,
-    "url": "https://github.com/saty90032-dot/emergency-sahayak/releases/latest/download/app-debug.apk",
-    "notes": "भाषा बदलने की गड़बड़ी ठीक",
-    "notes_en": "Language switch fixed"
+"update": {
+  "code": 11,
+  "url": "https://github.com/saty90032-dot/emergency-sahayak/releases/latest/download/EmergencySahayak.apk",
+  "notes": "ऐप फ़ाइल का नया नाम",
+  "notes_en": "New app file name"
+},
   },
   "updates": [
     {
