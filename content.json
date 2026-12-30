@@ -12,13 +12,11 @@
     { "title": "राष्ट्रीय उपभोक्ता हेल्पलाइन", "text": "उपभोक्ता शिकायत", "link": "https://consumerhelpline.gov.in" },
     { "title": "CPGRAMS (जन शिकायत)", "text": "सरकारी विभागों के बारे में शिकायत", "link": "https://pgportal.gov.in" }
   ],
-  "update": {
-"update": {
-  "code": 11,
-  "url": "https://github.com/saty90032-dot/emergency-sahayak/releases/latest/download/EmergencySahayak.apk",
-  "notes": "ऐप फ़ाइल का नया नाम",
-  "notes_en": "New app file name"
-},
+    "update": {
+    "code": 11,
+    "url": "https://github.com/saty90032-dot/emergency-sahayak/releases/latest/download/EmergencySahayak.apk",
+    "notes": "ऐप फ़ाइल का नया नाम",
+    "notes_en": "New app file name"
   },
   "updates": [
     {
