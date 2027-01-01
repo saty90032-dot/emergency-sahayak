@@ -1,4 +1,5 @@
 {
+  "firebase": { "projectId": "emergency-sahayak", "key": "AIzaSyBL0bXa3CXnt_TpZL8GoAUVS-0S_XbKbNY" },
   "api": "https://script.google.com/macros/s/AKfycbxGftpyc3swukg-gGIwLxMaKGr1NnlGLAOtaOFqn8vLpGuBs4aU37O557D1xijAiadO/exec",
   "govsites": [
     { "title": "myScheme", "text": "सरकारी योजनाएं खोजें", "link": "https://www.myscheme.gov.in" },
@@ -12,27 +13,16 @@
     { "title": "राष्ट्रीय उपभोक्ता हेल्पलाइन", "text": "उपभोक्ता शिकायत", "link": "https://consumerhelpline.gov.in" },
     { "title": "CPGRAMS (जन शिकायत)", "text": "सरकारी विभागों के बारे में शिकायत", "link": "https://pgportal.gov.in" }
   ],
-    "update": {
+  "update": {
     "code": 11,
     "url": "https://github.com/saty90032-dot/emergency-sahayak/releases/latest/download/EmergencySahayak.apk",
     "notes": "ऐप फ़ाइल का नया नाम",
     "notes_en": "New app file name"
   },
   "updates": [
-    {
-      "title": "स्वागत है",
-      "text": "Emergency Sahayak ऐप चालू हो गया है।",
-      "title_en": "Welcome",
-      "text_en": "The Emergency Sahayak app is now active."
-    }
+    { "title": "स्वागत है", "text": "Emergency Sahayak ऐप चालू हो गया है।", "title_en": "Welcome", "text_en": "The Emergency Sahayak app is now active." }
   ],
   "schemes": [
-    {
-      "title": "myScheme पोर्टल",
-      "text": "सरकारी योजनाओं की जानकारी।",
-      "link": "https://www.myscheme.gov.in",
-      "title_en": "myScheme portal",
-      "text_en": "Information about government schemes."
-    }
+    { "title": "myScheme पोर्टल", "text": "सरकारी योजनाओं की जानकारी।", "link": "https://www.myscheme.gov.in", "title_en": "myScheme portal", "text_en": "Information about government schemes." }
   ]
 }
